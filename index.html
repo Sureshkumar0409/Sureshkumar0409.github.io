@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suresh Kumar P | AWS Cloud & DevOps Engineer</title>
+  <title>Suresh Kumar P | Cloud Infrastructure &amp; DevOps Architect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #060913;
-      --surface: #0d1324;
-      --surface-hover: #131c34;
-      --border: #1e293b;
+      --bg: #030712;
+      --surface: #0b1120;
+      --surface-2: #111827;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(56, 189, 248, 0.45);
       --primary: #38bdf8;
-      --secondary: #818cf8;
-      --accent: #10b981;
+      --accent: #818cf8;
+      --emerald: #10b981;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -22,334 +23,477 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.65;
+      overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 35%),
-        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 35%);
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .ambient-glow {
+      position: fixed; top: -180px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 420px; pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.08), transparent 70%);
     }
     nav {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(6, 9, 19, 0.85); backdrop-filter: blur(12px);
+      background: rgba(3, 7, 18, 0.85); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1100px; margin: auto; padding: 16px 24px;
+      max-width: 1180px; margin: auto; padding: 16px 24px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1rem; color: var(--primary); text-decoration: none; }
-    .nav-links { display: flex; gap: 24px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: 0.2s; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #fff;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.2s; }
     .nav-links a:hover { color: var(--primary); }
-
-    .container { max-width: 1100px; margin: auto; padding: 0 24px; }
+    .nav-cta {
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary) !important; padding: 7px 16px; border-radius: 8px;
+    }
+    .nav-cta:hover { background: var(--primary); color: #030712 !important; }
+    .container { max-width: 1180px; margin: auto; padding: 0 24px; }
 
     /* Hero */
-    .hero { padding: 90px 0 70px; text-align: center; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34d399; padding: 6px 16px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 22px;
+    .hero {
+      padding: 76px 0 64px;
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 48px; align-items: center;
     }
-    .dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
+    .availability {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399; padding: 6px 15px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .pulse { width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 12px #10b981; animation: blink 1.8s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 70%, #818cf8 100%);
+      font-size: clamp(2.6rem, 4.8vw, 4rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(120deg, #ffffff 25%, #38bdf8 65%, #818cf8 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
     }
-    .hero-role { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 1.1rem; margin-bottom: 18px; }
-    .hero-desc { max-width: 720px; margin: 0 auto 32px; color: var(--muted); font-size: 1.08rem; }
-    .cta-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+    .role-line { font-family: 'JetBrains Mono', monospace; font-size: 1.08rem; color: var(--primary); margin-bottom: 20px; min-height: 28px; }
+    .hero-summary { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 38px; }
     .btn {
-      padding: 12px 24px; border-radius: 10px; font-weight: 600; text-decoration: none;
-      font-size: 0.95rem; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      text-decoration: none; transition: all 0.25s ease; display: inline-flex; align-items: center; gap: 9px;
     }
-    .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff; box-shadow: 0 8px 25px rgba(2, 132, 199, 0.35); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(2, 132, 199, 0.5); }
-    .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
-
-    /* Terminal Card */
-    .terminal {
-      max-width: 760px; margin: 0 auto; background: #090d16; border: 1px solid var(--border);
-      border-radius: 14px; text-align: left; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.35);
     }
-    .term-bar { background: #111827; padding: 10px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
-    .t-dot { width: 11px; height: 11px; border-radius: 50%; }
-    .term-body { padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.88rem; color: #cbd5e1; }
-    .cmd { color: #38bdf8; }
-    .ok { color: #34d399; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(56, 189, 248, 0.45); }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
 
-    /* Sections */
-    section { padding: 70px 0; border-top: 1px solid rgba(30, 41, 59, 0.6); }
-    .sec-label { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
-    h2 { font-size: 2rem; font-weight: 700; margin-bottom: 36px; }
+    .metrics-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      padding-top: 26px; border-top: 1px solid var(--border);
+    }
+    .metric-val { font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .metric-lbl { font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
 
-    /* Projects */
-    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-    .project-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    /* Portrait */
+    .portrait-wrap { position: relative; display: flex; justify-content: center; }
+    .portrait-frame {
+      position: relative; width: 100%; max-width: 350px; border-radius: 24px; padding: 8px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.5), rgba(129, 140, 248, 0.2), rgba(16, 185, 129, 0.4));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
+    }
+    .portrait-frame img {
+      width: 100%; height: 420px; object-fit: cover; object-position: top center;
+      border-radius: 18px; display: block; background: #0f172a;
+    }
+    .floating-card {
+      position: absolute; bottom: -16px; left: -18px; right: -18px;
+      background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glow); border-radius: 14px; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+    }
+    .fc-title { font-size: 0.85rem; font-weight: 700; color: #fff; }
+    .fc-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: #34d399; }
+    .fc-badge {
+      background: rgba(56, 189, 248, 0.14); color: var(--primary);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 6px;
+    }
+
+    section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--primary);
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px;
+    }
+    h2 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .sec-sub { color: var(--muted); max-width: 680px; margin-bottom: 40px; font-size: 1rem; }
+
+    .flagship-box {
+      background: linear-gradient(145deg, #0b1120, #0f172a);
+      border: 1px solid var(--border-glow); border-radius: 20px; padding: 34px;
+      margin-bottom: 32px; box-shadow: 0 24px 60px rgba(2, 132, 199, 0.14);
+    }
+    .flagship-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
+    .pill-flagship {
+      background: linear-gradient(135deg, #0284c7, #4f46e5); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 6px; letter-spacing: 0.05em;
+    }
+    .arch-diagram {
+      background: #040812; border: 1px solid #1e293b; border-radius: 12px; padding: 18px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #7dd3fc;
+      overflow-x: auto; margin: 20px 0; line-height: 1.5;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
       padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: all 0.3s ease; position: relative; overflow: hidden;
+      transition: all 0.25s ease;
     }
-    .project-card:hover { transform: translateY(-5px); border-color: var(--primary); background: var(--surface-hover); }
-    .featured-badge {
-      position: absolute; top: 18px; right: 18px; background: rgba(56, 189, 248, 0.15);
-      color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 6px;
-    }
-    .project-card h3 { font-size: 1.25rem; margin-bottom: 12px; padding-right: 85px; }
-    .project-card ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
-    .project-card li { margin-bottom: 8px; }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-glow); background: var(--surface-2); }
+    .card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+    .card ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .card li { margin-bottom: 8px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
-    .tag { background: rgba(15, 23, 42, 0.9); border: 1px solid #1e293b; color: #7dd3fc; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; padding: 4px 9px; border-radius: 6px; }
-    .proj-link { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 6px; }
-    .proj-link:hover { text-decoration: underline; }
+    .tag {
+      background: rgba(15, 23, 42, 0.95); border: 1px solid #1e293b; color: #93c5fd;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; padding: 4px 10px; border-radius: 6px;
+    }
+    .link-arrow { color: var(--primary); font-weight: 700; font-size: 0.9rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .link-arrow:hover { text-decoration: underline; }
 
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .skill-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .skill-box h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 14px; }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .skill-pill { background: #131c31; color: #e2e8f0; padding: 5px 11px; border-radius: 7px; font-size: 0.84rem; border: 1px solid #23304d; }
+    .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px 18px; border-radius: 9px; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover { background: rgba(56, 189, 248, 0.14); border-color: var(--primary); color: var(--primary); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .skill-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .skill-panel h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 14px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .s-badge { background: #131c31; border: 1px solid #24324d; color: #e2e8f0; padding: 5px 11px; border-radius: 7px; font-size: 0.83rem; }
 
-    /* Credentials */
-    .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .cred-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .cred-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .cred-meta { color: var(--primary); font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; }
+    .cred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+    .cred-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .cred-yr { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #34d399; margin-bottom: 6px; }
+    .cred-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
     .cred-card p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Contact */
-    .contact-box {
-      background: linear-gradient(135deg, rgba(13, 19, 36, 0.95), rgba(30, 41, 59, 0.6));
-      border: 1px solid var(--border); border-radius: 20px; padding: 48px 32px; text-align: center;
+    .cta-banner {
+      background: linear-gradient(135deg, #0b1120, #131c34);
+      border: 1px solid var(--border-glow); border-radius: 22px; padding: 52px 32px; text-align: center;
     }
-    .contact-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 28px; }
-    .contact-item {
-      background: var(--bg); border: 1px solid var(--border); padding: 14px 22px;
-      border-radius: 12px; color: var(--text); text-decoration: none; font-size: 0.95rem; transition: 0.2s;
+    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+    .c-pill {
+      background: #030712; border: 1px solid var(--border); padding: 14px 22px;
+      border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: 0.2s;
     }
-    .contact-item:hover { border-color: var(--primary); color: var(--primary); }
+    .c-pill:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
 
-    footer { text-align: center; padding: 32px 20px; color: #64748b; font-size: 0.88rem; border-top: 1px solid var(--border); }
-    @media (max-width: 640px) { .nav-links { display: none; } }
+    footer { text-align: center; padding: 34px 20px; color: #64748b; font-size: 0.86rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 48px; }
+      .hero-summary { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .portrait-wrap { order: -1; margin-bottom: 12px; }
+      .floating-card { left: 8px; right: 8px; }
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="ambient-glow"></div>
 
   <nav>
     <div class="nav-inner">
-      <a href="#" class="logo">&lt;SureshKumar.Cloud /&gt;</a>
+      <a href="#" class="brand">
+        <span class="brand-icon">SK</span>
+        <span>SURESH KUMAR P</span>
+      </a>
       <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
+        <a href="#architecture">Architectures</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact" class="nav-cta">Initiate Contact</a>
       </div>
     </div>
   </nav>
 
   <div class="container">
-    <header class="hero">
-      <div class="status-pill"><span class="dot"></span> Open to AWS Cloud &amp; DevOps Engineer Roles</div>
-      <h1>Suresh Kumar P</h1>
-      <div class="hero-role">AWS Cloud &amp; DevOps Engineer · Linux &amp; Container Automation</div>
-      <p class="hero-desc">
-        Hands-on Cloud &amp; DevOps Engineer based in Chennai, specializing in fault-tolerant AWS architectures, multi-container Docker orchestration, Nginx load balancing, CI/CD pipelines, Python (Boto3) automation, and real-time Prometheus &amp; Grafana observability.
-      </p>
-      <div class="cta-group">
-        <a href="https://github.com/Sureshkumar0409/aegiscloud-enterprise-platform" target="_blank" class="btn btn-primary">🚀 Flagship Project</a>
-        <a href="https://github.com/Sureshkumar0409" target="_blank" class="btn btn-secondary">GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/suresh-kumar-p-31a396439" target="_blank" class="btn btn-secondary">LinkedIn</a>
-        <a href="#contact" class="btn btn-secondary">Hire / Contact</a>
-      </div>
-
-      <div class="terminal">
-        <div class="term-bar">
-          <span class="t-dot" style="background:#ef4444"></span>
-          <span class="t-dot" style="background:#f59e0b"></span>
-          <span class="t-dot" style="background:#10b981"></span>
-          <span style="color:#64748b; font-size:0.8rem; margin-left:8px; font-family:'JetBrains Mono',monospace;">ubuntu@aws-ec2-aegiscloud:~</span>
+    <section class="hero" style="border-top:none;">
+      <div>
+        <div class="availability"><span class="pulse"></span> PRODUCTION INFRASTRUCTURE &amp; DEVOPS ENGINEER</div>
+        <h1><span class="gradient-text">Suresh Kumar P</span></h1>
+        <div class="role-line">&gt; <span id="typed-role">AWS Cloud &amp; DevOps Engineer</span>_</div>
+        <p class="hero-summary">
+          Architecting fault-tolerant cloud ecosystems, multi-container Docker infrastructure, automated CI/CD deployment pipelines, Python (Boto3) infrastructure automation, and real-time Prometheus &amp; Grafana observability stacks on AWS.
+        </p>
+        <div class="hero-actions">
+          <a href="https://github.com/Sureshkumar0409/aegiscloud-enterprise-platform" target="_blank" class="btn btn-primary">⚡ Inspect Flagship Architecture</a>
+          <a href="https://github.com/Sureshkumar0409" target="_blank" class="btn btn-ghost">GitHub (@Sureshkumar0409)</a>
+          <a href="https://www.linkedin.com/in/suresh-kumar-p-31a396439" target="_blank" class="btn btn-ghost">LinkedIn</a>
         </div>
-        <div class="term-body">
-          <div><span class="cmd">$ whoami</span> → Suresh Kumar P (Chennai, India)</div>
-          <div><span class="cmd">$ stack --list</span> → AWS | Docker Compose | Nginx | Jenkins | GitHub Actions | Python Boto3 | Prometheus | Grafana</div>
-          <div><span class="cmd">$ docker ps --format "table {{.Names}}\t{{.Status}}"</span></div>
-          <div class="ok">✔ nginx-load-balancer &nbsp;&nbsp; Up (Healthy - Zero Downtime Failover)</div>
-          <div class="ok">✔ prometheus-grafana &nbsp;&nbsp;&nbsp; Up (Live Telemetry &amp; cAdvisor Metrics)</div>
-          <div class="ok">✔ self-heal-watchdog &nbsp;&nbsp;&nbsp; Active (Automated Container Recovery)</div>
-        </div>
-      </div>
-    </header>
 
-    <section id="projects">
-      <div class="sec-label">// Production Architectures</div>
-      <h2>Featured Cloud &amp; DevOps Projects</h2>
-      <div class="project-grid">
-
-        <div class="project-card">
+        <div class="metrics-bar">
           <div>
-            <span class="featured-badge">FLAGSHIP</span>
-            <h3>AegisCloud Enterprise Platform</h3>
-            <ul>
-              <li>Architected a fault-tolerant 6-container web infrastructure on AWS EC2 (Ubuntu) using Docker Compose and Nginx upstream load balancing with automated failover.</li>
-              <li>Built a full-stack observability pipeline with cAdvisor, Prometheus, and Grafana alongside a Bash self-healing watchdog and GitHub Actions CI/CD.</li>
-            </ul>
-            <div class="tags">
-              <span class="tag">AWS EC2</span><span class="tag">Docker Compose</span><span class="tag">Nginx LB</span>
-              <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">GitHub Actions</span>
-            </div>
+            <div class="metric-val">5+</div>
+            <div class="metric-lbl">Cloud &amp; DevOps Systems</div>
           </div>
-          <a href="https://github.com/Sureshkumar0409/aegiscloud-enterprise-platform" target="_blank" class="proj-link">Explore Repository &amp; Architecture →</a>
+          <div>
+            <div class="metric-val">99.9%</div>
+            <div class="metric-lbl">Zero-Downtime Failover</div>
+          </div>
+          <div>
+            <div class="metric-val">ISBN</div>
+            <div class="metric-lbl">CIETM-2026 Research</div>
+          </div>
         </div>
+      </div>
 
-        <div class="project-card">
+      <div class="portrait-wrap">
+        <div class="portrait-frame">
+          <img src="WhatsApp Image 2026-11-30 at 6.56.03 PM.jpeg" onerror="this.src='profile.jpg'" alt="Suresh Kumar P - AWS Cloud & DevOps Engineer" />
+          <div class="floating-card">
+            <div>
+              <div class="fc-title">Suresh Kumar P</div>
+              <div class="fc-sub">● AWS · Docker · CI/CD · Linux</div>
+            </div>
+            <span class="fc-badge">CHENNAI, IN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="sec-tag">// Production Systems &amp; Case Studies</div>
+      <h2>Cloud &amp; DevOps Engineering Portfolio</h2>
+      <p class="sec-sub">End-to-end infrastructure architectures engineered for high availability, automated recovery, continuous delivery, and deep telemetry.</p>
+
+      <div class="flagship-box">
+        <div class="flagship-top">
+          <div>
+            <span class="pill-flagship">FLAGSHIP PRODUCTION ARCHITECTURE</span>
+            <h3 style="font-size:1.55rem; margin-top:12px;">AegisCloud Enterprise Platform</h3>
+          </div>
+          <a href="https://github.com/Sureshkumar0409/aegiscloud-enterprise-platform" target="_blank" class="btn btn-primary" style="padding:10px 18px; font-size:0.86rem;">View Source &amp; CI/CD →</a>
+        </div>
+        <p style="color:var(--muted); font-size:0.96rem;">
+          Designed and deployed a resilient 6-container web infrastructure on AWS EC2 (Ubuntu) combining Nginx upstream load balancing, automated failover health checks, real-time container observability, self-healing recovery scripts, and GitHub Actions CI/CD.
+        </p>
+        <pre class="arch-diagram">[GitHub Push] ──▶ [GitHub Actions CI/CD] ──▶ [Automated Build &amp; AWS EC2 SSH Deploy]
+                                                           │
+                                                           ▼
+[Client :80]  ──▶ [Nginx Reverse Proxy &amp; LB] ──┬──▶ [App Container Node 1]
+                                               └──▶ [App Container Node 2]
+                                                           │
+[Grafana Dashboard :3000] ◀── [Prometheus :9090] ◀── [cAdvisor + Self-Heal Watchdog]</pre>
+        <div class="tags" style="margin-bottom:0;">
+          <span class="tag">AWS EC2</span><span class="tag">Docker Compose</span><span class="tag">Nginx Reverse Proxy</span>
+          <span class="tag">Zero-Downtime Failover</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+          <span class="tag">cAdvisor</span><span class="tag">Bash Self-Healing</span><span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
           <div>
             <h3>Cloud-Based BikeStore E-Commerce</h3>
             <ul>
-              <li>Designed and deployed a scalable Node.js &amp; Express.js e-commerce platform on AWS Elastic Beanstalk integrating DynamoDB for catalog and RDS (MySQL) for orders.</li>
-              <li>Configured Amazon S3 object storage, CloudWatch monitoring, and least-privilege IAM roles via AWS CLI.</li>
+              <li>Architected a scalable Node.js &amp; Express.js commerce platform on <strong>AWS Elastic Beanstalk</strong> backed by <strong>Amazon DynamoDB</strong> for product catalog and <strong>Amazon RDS (MySQL)</strong> for transactional data.</li>
+              <li>Implemented S3 object storage, CloudWatch operational logging, and least-privilege IAM roles via AWS CLI.</li>
             </ul>
             <div class="tags">
               <span class="tag">Elastic Beanstalk</span><span class="tag">DynamoDB</span><span class="tag">RDS MySQL</span>
-              <span class="tag">S3</span><span class="tag">CloudWatch</span><span class="tag">IAM</span>
+              <span class="tag">Amazon S3</span><span class="tag">CloudWatch</span><span class="tag">IAM</span>
             </div>
           </div>
-          <a href="https://github.com/Sureshkumar0409" target="_blank" class="proj-link">View on GitHub →</a>
+          <a href="https://github.com/Sureshkumar0409" target="_blank" class="link-arrow">Inspect Implementation →</a>
         </div>
 
-        <div class="project-card">
+        <div class="card">
           <div>
             <h3>Dockerized Multi-Service DevOps Stack</h3>
             <ul>
-              <li>Containerized a 7-service production stack (Nginx, Apache, MySQL, Jenkins, Prometheus, Grafana, cAdvisor) on AWS EC2 with isolated Docker bridge networking.</li>
-              <li>Integrated Jenkins CI/CD pipelines with GitHub webhooks and built custom Grafana dashboards for real-time resource tracking.</li>
+              <li>Orchestrated a 7-container production stack (<strong>Nginx, Apache, MySQL, Jenkins, Prometheus, Grafana, cAdvisor</strong>) on AWS EC2 over isolated Docker bridge networks.</li>
+              <li>Automated build-and-deploy pipelines integrating Jenkins webhooks with GitHub and real-time Grafana telemetry.</li>
             </ul>
             <div class="tags">
-              <span class="tag">Jenkins CI/CD</span><span class="tag">Docker</span><span class="tag">Nginx</span>
-              <span class="tag">Apache</span><span class="tag">MySQL</span><span class="tag">cAdvisor</span>
+              <span class="tag">Jenkins CI/CD</span><span class="tag">Docker</span><span class="tag">Nginx &amp; Apache</span>
+              <span class="tag">MySQL</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
             </div>
           </div>
-          <a href="https://github.com/Sureshkumar0409" target="_blank" class="proj-link">View on GitHub →</a>
+          <a href="https://github.com/Sureshkumar0409" target="_blank" class="link-arrow">Inspect Implementation →</a>
         </div>
 
-        <div class="project-card">
+        <div class="card">
           <div>
-            <h3>Python Boto3 AWS Automation</h3>
+            <h3>Python Boto3 AWS Infrastructure Automation</h3>
             <ul>
-              <li>Developed modular Python Boto3 scripts to automate S3 bucket lifecycle backups, scheduled EC2 start/stop cost optimization, and CloudWatch log retrieval.</li>
-              <li>Implemented exception handling, retry logic, and Linux cron scheduling to eliminate repetitive manual operations.</li>
+              <li>Engineered fault-tolerant <strong>Python (Boto3)</strong> automation suites for S3 backup lifecycles, scheduled EC2 start/stop cost governance, and CloudWatch log extraction.</li>
+              <li>Built structured exception handling, retry logic, and automated Linux cron execution pipelines.</li>
             </ul>
             <div class="tags">
-              <span class="tag">Python</span><span class="tag">Boto3</span><span class="tag">AWS CLI</span>
-              <span class="tag">Linux Cron</span><span class="tag">S3</span><span class="tag">EC2</span>
+              <span class="tag">Python</span><span class="tag">Boto3 SDK</span><span class="tag">AWS CLI</span>
+              <span class="tag">Linux Cron</span><span class="tag">Cost Optimization</span>
             </div>
           </div>
-          <a href="https://github.com/Sureshkumar0409" target="_blank" class="proj-link">View on GitHub →</a>
+          <a href="https://github.com/Sureshkumar0409" target="_blank" class="link-arrow">Inspect Implementation →</a>
         </div>
 
-        <div class="project-card">
+        <div class="card">
           <div>
-            <h3>IoT Cold Chain Monitoring System</h3>
+            <h3>IoT Cold Chain Telemetry System (Published)</h3>
             <ul>
-              <li>Engineered an ESP32-based environmental telemetry system with GPS and GSM modules for real-time cold-chain threshold alerts via SMS and push notifications.</li>
-              <li>Co-authored and presented research paper at <strong>CIETM-2026 National Conference</strong> (ISBN: 978-81-973273-0-8).</li>
+              <li>Built a real-time environmental monitoring architecture using <strong>ESP32, GPS, and GSM</strong> modules with automated dual-channel SMS and push threshold alerting.</li>
+              <li>Co-authored and presented at <strong>CIETM-2026 National Conference</strong> (ISBN: 978-81-973273-0-8).</li>
             </ul>
             <div class="tags">
-              <span class="tag">ESP32</span><span class="tag">Embedded C</span><span class="tag">GPS / GSM</span>
-              <span class="tag">Real-Time Telemetry</span><span class="tag">ISBN Published</span>
+              <span class="tag">ESP32</span><span class="tag">Embedded C</span><span class="tag">GPS / GSM Telemetry</span>
+              <span class="tag">ISBN 978-81-973273-0-8</span>
             </div>
           </div>
-          <span class="proj-link" style="color:#34d399; cursor:default;">Published Researcher · CIETM-2026</span>
+          <span class="link-arrow" style="color:#34d399; cursor:default;">✔ National Conference Publication</span>
         </div>
-
       </div>
     </section>
 
     <section id="skills">
-      <div class="sec-label">// Technical Arsenal</div>
-      <h2>Cloud, DevOps &amp; Infrastructure Skills</h2>
+      <div class="sec-tag">// Core Engineering Stack</div>
+      <h2>Cloud, DevOps &amp; Automation Arsenal</h2>
+      <p class="sec-sub">Filter by domain to inspect production tools, cloud services, and automation frameworks.</p>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterSkills('all', this)">All Domains</button>
+        <button class="tab-btn" onclick="filterSkills('aws', this)">AWS Cloud</button>
+        <button class="tab-btn" onclick="filterSkills('devops', this)">DevOps &amp; Containers</button>
+        <button class="tab-btn" onclick="filterSkills('obs', this)">Observability &amp; Code</button>
+        <button class="tab-btn" onclick="filterSkills('net', this)">Linux &amp; Networking</button>
+      </div>
+
       <div class="skills-grid">
-        <div class="skill-box">
-          <h3>☁️ AWS Cloud Platform</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">EC2</span><span class="skill-pill">VPC &amp; Subnets</span><span class="skill-pill">S3</span>
-            <span class="skill-pill">IAM</span><span class="skill-pill">RDS &amp; DynamoDB</span><span class="skill-pill">Lambda</span>
-            <span class="skill-pill">Elastic Beanstalk</span><span class="skill-pill">ALB / NLB</span><span class="skill-pill">Auto Scaling</span>
-            <span class="skill-pill">Route 53</span><span class="skill-pill">CloudFront</span><span class="skill-pill">SNS &amp; SQS</span>
+        <div class="skill-panel" data-cat="aws">
+          <h3>☁️ AWS Cloud Architecture</h3>
+          <div class="skill-list">
+            <span class="s-badge">EC2</span><span class="s-badge">VPC &amp; Subnets</span><span class="s-badge">S3</span>
+            <span class="s-badge">IAM Security</span><span class="s-badge">RDS (MySQL)</span><span class="s-badge">DynamoDB</span>
+            <span class="s-badge">Elastic Beanstalk</span><span class="s-badge">ALB / NLB</span><span class="s-badge">Auto Scaling</span>
+            <span class="s-badge">Lambda</span><span class="s-badge">Route 53</span><span class="s-badge">CloudFront</span><span class="s-badge">SNS &amp; SQS</span>
           </div>
         </div>
-        <div class="skill-box">
-          <h3>⚙️ DevOps, Containers &amp; CI/CD</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">Docker</span><span class="skill-pill">Docker Compose</span><span class="skill-pill">GitHub Actions</span>
-            <span class="skill-pill">Jenkins</span><span class="skill-pill">Nginx Reverse Proxy</span><span class="skill-pill">Apache</span>
-            <span class="skill-pill">Git &amp; GitHub</span><span class="skill-pill">CI/CD Automation</span>
+
+        <div class="skill-panel" data-cat="devops">
+          <h3>🐳 Containers &amp; CI/CD Pipelines</h3>
+          <div class="skill-list">
+            <span class="s-badge">Docker</span><span class="s-badge">Docker Compose</span><span class="s-badge">GitHub Actions</span>
+            <span class="s-badge">Jenkins</span><span class="s-badge">Nginx Reverse Proxy</span><span class="s-badge">Apache</span>
+            <span class="s-badge">Git &amp; GitHub</span><span class="s-badge">Zero-Downtime Deploy</span>
           </div>
         </div>
-        <div class="skill-box">
-          <h3>📊 Monitoring &amp; Automation</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">Prometheus</span><span class="skill-pill">Grafana</span><span class="skill-pill">cAdvisor</span>
-            <span class="skill-pill">Amazon CloudWatch</span><span class="skill-pill">Python (Boto3)</span><span class="skill-pill">Bash Scripting</span>
-            <span class="skill-pill">AWS CLI</span><span class="skill-pill">Linux Cron</span>
+
+        <div class="skill-panel" data-cat="obs">
+          <h3>📊 Observability &amp; Automation</h3>
+          <div class="skill-list">
+            <span class="s-badge">Prometheus</span><span class="s-badge">Grafana</span><span class="s-badge">cAdvisor</span>
+            <span class="s-badge">Amazon CloudWatch</span><span class="s-badge">Python (Boto3)</span><span class="s-badge">Bash Scripting</span>
+            <span class="s-badge">AWS CLI</span><span class="s-badge">Linux Cron</span>
           </div>
         </div>
-        <div class="skill-box">
-          <h3>🐧 Linux, Networking &amp; DB</h3>
-          <div class="skill-pills">
-            <span class="skill-pill">Ubuntu</span><span class="skill-pill">Amazon Linux 2023</span><span class="skill-pill">TCP/IP &amp; DNS</span>
-            <span class="skill-pill">Security Groups &amp; NACLs</span><span class="skill-pill">NAT / IGW</span><span class="skill-pill">Tailscale VPN</span>
-            <span class="skill-pill">MySQL / SQL</span>
+
+        <div class="skill-panel" data-cat="net">
+          <h3>🛡️ Linux, Networking &amp; Databases</h3>
+          <div class="skill-list">
+            <span class="s-badge">Ubuntu Server</span><span class="s-badge">Amazon Linux 2023</span><span class="s-badge">TCP/IP &amp; DNS</span>
+            <span class="s-badge">Security Groups &amp; NACLs</span><span class="s-badge">NAT &amp; Internet Gateway</span>
+            <span class="s-badge">Tailscale VPN</span><span class="s-badge">SQL / MySQL</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="certifications">
-      <div class="sec-label">// Credentials</div>
+    <section id="credentials">
+      <div class="sec-tag">// Verified Credentials &amp; Academic Background</div>
       <h2>Certifications &amp; Education</h2>
       <div class="cred-grid">
         <div class="cred-card">
-          <div class="cred-meta">AWS Training &amp; Certification · Aug 2026</div>
+          <div class="cred-yr">AWS TRAINING &amp; CERTIFICATION · AUG 2026</div>
           <h3>AWS Cloud Practitioner Essentials</h3>
-          <p>Validated core AWS cloud architecture, IAM security best practices, billing/pricing models, and core compute, storage, and networking services.</p>
+          <p>Validated enterprise cloud architecture principles, IAM security governance, high-availability design, and AWS compute, storage, and networking services.</p>
         </div>
         <div class="cred-card">
-          <div class="cred-meta">Professional Certification · 2025</div>
-          <h3>UI/UX Design Certification</h3>
-          <p>Hands-on training in User Experience Research, Wireframing, Interactive Prototyping, and Design Systems — bridging clean UI design with scalable cloud deployments.</p>
+          <div class="cred-yr">PROFESSIONAL CERTIFICATION · 2025</div>
+          <h3>UI/UX Design &amp; Systems Engineering</h3>
+          <p>Trained in UX Research, Wireframing, Interactive Prototyping, and Design Systems — enabling clean, human-centric dashboards and web platforms.</p>
         </div>
         <div class="cred-card">
-          <div class="cred-meta">PRIST University, Thanjavur · 2021 – 2024</div>
+          <div class="cred-yr">PRIST UNIVERSITY, THANJAVUR · 2021 – 2024</div>
           <h3>Bachelor of Computer Applications (BCA)</h3>
-          <p>Graduated with <strong>7.5 / 10 CGPA</strong>. Built strong foundations in Operating Systems, Computer Networks, Databases, and Programming.</p>
+          <p>Graduated with <strong>7.5 / 10 CGPA</strong>. Specialized in Operating Systems, Computer Networks, Relational Databases, and Software Engineering.</p>
         </div>
       </div>
     </section>
 
     <section id="contact">
-      <div class="contact-box">
-        <div class="sec-label">// Let's Connect</div>
-        <h2 style="margin-bottom:12px;">Ready to Build Reliable Cloud Infrastructure</h2>
-        <p style="color:var(--muted); max-width:600px; margin:0 auto;">
-          Actively seeking entry-level AWS Cloud Engineer, DevOps Engineer, or Cloud Support roles in Chennai or remote. Reach out directly!
+      <div class="cta-banner">
+        <div class="sec-tag">// Direct Engineering Channel</div>
+        <h2>Let’s Architect Resilient Cloud Systems</h2>
+        <p style="color:var(--muted); max-width:620px; margin:0 auto;">
+          Available for AWS Cloud Engineer, DevOps Engineer, and Cloud Infrastructure roles in Chennai or remote. Connect directly via email, phone, or LinkedIn.
         </p>
-        <div class="contact-grid">
-          <a href="mailto:kr4760382@gmail.com" class="contact-item">✉️ kr4760382@gmail.com</a>
-          <a href="tel:+918270498907" class="contact-item">📞 +91 8270498907</a>
-          <a href="https://www.linkedin.com/in/suresh-kumar-p-31a396439" target="_blank" class="contact-item">💼 LinkedIn Profile</a>
-          <a href="https://github.com/Sureshkumar0409" target="_blank" class="contact-item">💻 GitHub (@Sureshkumar0409)</a>
+        <div class="contact-links">
+          <a href="mailto:kr4760382@gmail.com" class="c-pill">✉️ kr4760382@gmail.com</a>
+          <a href="tel:+918270498907" class="c-pill">📞 +91 8270498907</a>
+          <a href="https://www.linkedin.com/in/suresh-kumar-p-31a396439" target="_blank" class="c-pill">💼 LinkedIn Profile</a>
+          <a href="https://github.com/Sureshkumar0409" target="_blank" class="c-pill">💻 GitHub Repositories</a>
         </div>
       </div>
     </section>
   </div>
 
   <footer>
-    © 2026 Suresh Kumar P · Chennai, Tamil Nadu, India · Engineered &amp; Hosted on GitHub Pages
+    © 2026 Suresh Kumar P · Cloud &amp; DevOps Engineer · Chennai, Tamil Nadu, India
   </footer>
 
+  <script>
+    const roles = [
+      "AWS Cloud & DevOps Engineer",
+      "Container & CI/CD Automation Specialist",
+      "Linux & Cloud Infrastructure Architect",
+      "Observability & Site Reliability Engineer"
+    ];
+    let idx = 0, charIdx = 0, deleting = false;
+    const el = document.getElementById("typed-role");
+    function typeLoop() {
+      const current = roles[idx];
+      el.textContent = deleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+      if (!deleting && charIdx === current.length + 1) {
+        deleting = true; setTimeout(typeLoop, 1800); return;
+      }
+      if (deleting && charIdx === 0) {
+        deleting = false; idx = (idx + 1) % roles.length;
+      }
+      setTimeout(typeLoop, deleting ? 35 : 65);
+    }
+    typeLoop();
+
+    function filterSkills(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.skill-panel').forEach(panel => {
+        panel.style.display = (cat === 'all' || panel.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+  </script>
 </body>
 </html>
